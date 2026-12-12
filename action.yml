@@ -1,0 +1,29 @@
+name: SarifGate
+description: Send SARIF scan results to the SarifGate Jira app, enriched with CISA KEV and EPSS data. The Jira app never calls out; this step does the lookups.
+author: Padua Works LLC
+inputs:
+  sarif:
+    description: One or more SARIF file paths or simple patterns (for example results/*.sarif), one per line.
+    required: true
+  url:
+    description: The SarifGate web trigger URL shown on the app's Setup tab.
+    required: true
+  secret:
+    description: The signing secret shown once on the app's Setup tab. Store it as a repository secret.
+    required: true
+  repo:
+    description: Repository name used to group findings. Defaults to the GitHub repository.
+    required: false
+  tool-label:
+    description: Optional suffix for the scanner name (for example image) when one scanner runs twice with different targets.
+    required: false
+  complete:
+    description: "true = this is a full scan, so findings it no longer reports are closed. Default: true only on the default branch."
+    required: false
+  enrich:
+    description: "true (default) = add CISA KEV and FIRST EPSS data. false = skip the lookups."
+    required: false
+    default: "true"
+runs:
+  using: node20
+  main: src/cli.js

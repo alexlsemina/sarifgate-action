@@ -1,0 +1,1 @@
+{ "name": "sarifgate-action", "version": "0.1.0", "private": true, "type": "module", "license": "MIT", "description": "Parses SARIF, adds CISA KEV and EPSS data in CI, and sends signed batches to the SarifGate Jira app." }
