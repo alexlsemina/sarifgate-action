@@ -47,7 +47,7 @@ Run a full scan of the default branch with `complete` left at its default. A par
 
 ## Requirements and limits
 
-- Node 20 runner (the default on GitHub-hosted runners). No dependencies and no build step.
+- Runs on Node 24 (`using: node24`, the JavaScript action runtime on current GitHub-hosted runners). Outside GitHub, Node 20 or later works. No dependencies and no build step.
 - Batches stay under 75 KB and 400 findings each; large scans are split automatically.
 - Failures print a warning or error without printing the URL or secret.
 
