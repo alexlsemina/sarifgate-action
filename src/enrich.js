@@ -34,9 +34,10 @@ export async function loadEpss(cves, fetchImpl = fetch, warn = () => {}) {
   return out;
 }
 
+/** kev null (lookup failed) sends kev: null, so the app keeps what it already knows. Findings without a CVE are never on KEV. */
 export function applyEnrichment(findings, kev, epss) {
   for (const f of findings) {
-    f.kev = Boolean(f.cve && kev?.has(f.cve));
+    f.kev = !f.cve ? false : kev ? kev.has(f.cve) : null;
     if (f.cve && epss?.has(f.cve)) f.epss = epss.get(f.cve);
   }
   return findings;

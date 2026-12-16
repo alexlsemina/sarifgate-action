@@ -2,14 +2,16 @@ import { createHmac, randomUUID } from "node:crypto";
 
 export const MAX_BATCH_BYTES = 75_000;
 
-/** Splits findings into batches whose JSON stays under the limit. Always returns at least one batch, so a clean scan (no findings) still gets sent. */
+const bytes = (v) => Buffer.byteLength(JSON.stringify(v), "utf8");
+
+/** Splits findings into batches whose JSON stays under the limit in UTF-8 bytes (what the app checks). Always returns at least one batch, so a clean scan (no findings) still gets sent. */
 export function buildBatches({ repo, tool, scanId, complete, branch, commit, findings }, maxBytes = MAX_BATCH_BYTES) {
   const head = { v: 1, repo, tool, scanId, part: 1, parts: 1, complete, branch, commit };
   const groups = [[]];
-  let size = JSON.stringify({ ...head, parts: 999, part: 999, findings: [] }).length;
+  let size = bytes({ ...head, parts: 999, part: 999, findings: [] });
   for (const f of findings) {
-    const len = JSON.stringify(f).length + 1;
-    if ((size + len > maxBytes || groups[groups.length - 1].length >= 400) && groups[groups.length - 1].length) { groups.push([]); size = JSON.stringify({ ...head, findings: [] }).length; }
+    const len = bytes(f) + 1;
+    if ((size + len > maxBytes || groups[groups.length - 1].length >= 400) && groups[groups.length - 1].length) { groups.push([]); size = bytes({ ...head, parts: 999, part: 999, findings: [] }); }
     groups[groups.length - 1].push(f);
     size += len;
   }
