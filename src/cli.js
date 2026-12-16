@@ -6,11 +6,11 @@ import { loadKev, loadEpss, applyEnrichment } from "./enrich.js";
 import { buildBatches, sendBatch, newScanId } from "./send.js";
 
 const env = (n) => process.env[n] ?? "";
-/** GitHub passes action inputs as INPUT_<NAME>; the CLI also accepts --name value and SARIFGATE_<NAME>. */
-function arg(name, argv) {
+/** GitHub passes action inputs as INPUT_<NAME>, uppercased with hyphens kept (INPUT_TOOL-LABEL); the CLI also accepts --name value and SARIFGATE_<NAME>. */
+export function arg(name, argv) {
   const i = argv.indexOf(`--${name}`);
   if (i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--")) return argv[i + 1];
-  return env(`INPUT_${name.toUpperCase().replace(/-/g, "_")}`) || env(`SARIFGATE_${name.toUpperCase().replace(/-/g, "_")}`);
+  return env(`INPUT_${name.toUpperCase()}`) || env(`INPUT_${name.toUpperCase().replace(/-/g, "_")}`) || env(`SARIFGATE_${name.toUpperCase().replace(/-/g, "_")}`);
 }
 
 export function expand(pattern) {

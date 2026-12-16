@@ -33,7 +33,7 @@ function packageOf(text) {
   return m ? m[1] : "";
 }
 function fixedOf(text) {
-  const m = /Fixed Version:\s*(\S+)/i.exec(text) || /fixed in[:\s]+(\S+)/i.exec(text);
+  const m = /Fixed Version:\s*([^\s,]+)/i.exec(text) || /fixed in[:\s]+([^\s,]+)/i.exec(text);
   return m ? m[1] : "";
 }
 
